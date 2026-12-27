@@ -3176,6 +3176,9 @@ export type ServerSettingsFragment = {
     databaseSchema: string;
     useHikariConnectionPool: boolean;
     hikariMaxPoolSize: number;
+    downloadChaptersInParallel: number;
+    rateLimitEnabled: boolean;
+    disableCoverLoadingWhileBrowsing: boolean;
     kcefEnabled: boolean;
     downloadConversions: Array<{
         __typename: 'SettingsDownloadConversionType';
@@ -3253,6 +3256,9 @@ export type ResetServerSettingsMutation = {
             databaseSchema: string;
             useHikariConnectionPool: boolean;
             hikariMaxPoolSize: number;
+            downloadChaptersInParallel: number;
+            rateLimitEnabled: boolean;
+            disableCoverLoadingWhileBrowsing: boolean;
             kcefEnabled: boolean;
             downloadConversions: Array<{
                 __typename: 'SettingsDownloadConversionType';
@@ -3336,6 +3342,9 @@ export type UpdateServerSettingsMutation = {
             databaseSchema: string;
             useHikariConnectionPool: boolean;
             hikariMaxPoolSize: number;
+            downloadChaptersInParallel: number;
+            rateLimitEnabled: boolean;
+            disableCoverLoadingWhileBrowsing: boolean;
             kcefEnabled: boolean;
             downloadConversions: Array<{
                 __typename: 'SettingsDownloadConversionType';
@@ -3415,6 +3424,9 @@ export type GetServerSettingsQuery = {
         databaseSchema: string;
         useHikariConnectionPool: boolean;
         hikariMaxPoolSize: number;
+        downloadChaptersInParallel: number;
+        rateLimitEnabled: boolean;
+        disableCoverLoadingWhileBrowsing: boolean;
         kcefEnabled: boolean;
         downloadConversions: Array<{
             __typename: 'SettingsDownloadConversionType';
