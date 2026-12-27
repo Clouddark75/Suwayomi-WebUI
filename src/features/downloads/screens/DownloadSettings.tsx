@@ -40,7 +40,15 @@ import { AppRoutes } from '@/base/AppRoute.constants.ts';
 import { Notifications } from '@/base/notification/Notifications.ts';
 import type { UserSettings } from '@/lib/graphql/generated/graphql-base.types.ts';
 
-type ServerDownloadSettings = Pick<ServerSettings, 'downloadAsCbz' | 'downloadsPath' | 'downloadConversions'>;
+type ServerDownloadSettings = Pick<
+    ServerSettings,
+    | 'downloadAsCbz'
+    | 'downloadsPath'
+    | 'downloadConversions'
+    | 'downloadChaptersInParallel'
+    | 'rateLimitEnabled'
+    | 'disableCoverLoadingWhileBrowsing'
+>;
 type UserDownloadSettings = Pick<
     UserSettings,
     | 'autoDownloadNewChapters'
@@ -157,6 +165,51 @@ export const DownloadSettings = () => {
             <ListItemLink to={AppRoutes.settings.children.images.children.processingDownloads.path}>
                 <ListItemText primary={t`Image download processing`} />
             </ListItemLink>
+            <List
+                subheader={
+                    <ListSubheader component="div" id="download-settings-performance">
+                        {t`Performance and data usage`}
+                    </ListSubheader>
+                }
+            >
+                <NumberSetting
+                    settingTitle={t`Parallel chapter downloads`}
+                    dialogDescription={t`How many chapters of the same source are downloaded at the same time. Higher values are faster, but make more simultaneous requests to the source.`}
+                    settingValue={plural(serverSettings.downloadChaptersInParallel, {
+                        one: '# Chapter',
+                        other: '# Chapters',
+                    })}
+                    valueUnit={t`Chapter`}
+                    value={serverSettings.downloadChaptersInParallel}
+                    defaultValue={4}
+                    minValue={1}
+                    maxValue={32}
+                    showSlider
+                    handleUpdate={(chapters) => updateServerSettings('downloadChaptersInParallel', chapters)}
+                />
+                <ListItem>
+                    <ListItemText
+                        primary={t`Apply source rate limits`}
+                        secondary={t`Disabled by default. Enable it in case a source starts blocking or throttling you`}
+                    />
+                    <Switch
+                        edge="end"
+                        checked={!!serverSettings.rateLimitEnabled}
+                        onChange={(e) => updateServerSettings('rateLimitEnabled', e.target.checked)}
+                    />
+                </ListItem>
+                <ListItem>
+                    <ListItemText
+                        primary={t`Don't load covers while browsing sources`}
+                        secondary={t`Saves data. Covers of library entries and covers that are already cached are still shown`}
+                    />
+                    <Switch
+                        edge="end"
+                        checked={!!serverSettings.disableCoverLoadingWhileBrowsing}
+                        onChange={(e) => updateServerSettings('disableCoverLoadingWhileBrowsing', e.target.checked)}
+                    />
+                </ListItem>
+            </List>
             <List
                 subheader={
                     <ListSubheader component="div" id="download-settings-auto-delete-downloads">
