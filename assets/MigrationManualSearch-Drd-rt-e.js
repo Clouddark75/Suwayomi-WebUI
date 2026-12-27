@@ -1,0 +1,1 @@
+import{pl as e,pn as t}from"./index-Cs7U-crI.js";import{SearchAll as n}from"./SearchAll-BaLIlkZN.js";var r=e(),i=()=>(0,r.jsx)(n,{migrationDestinationSourceIds:t.getState().destinationSourceIds});export{i as MigrationManualSearch};
